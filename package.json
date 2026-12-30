@@ -1,0 +1,42 @@
+{
+	"name": "playful-sparkle-categories-for-woocommerce",
+	"version": "1.0.0",
+	"description": "Development tooling for Playful Sparkle Product Categories for WooCommerce.",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"scripts": {
+		"lint": "wp-scripts lint-js \"src/**/*.js\" && wp-scripts lint-style \"src/**/*.css\" && node scripts/lint-php.js",
+		"format": "wp-scripts format \"src/**/*.{js,css,json}\" \"scripts/**/*.js\" package.json README.md",
+		"test": "wp-scripts test-unit-js --runInBand && composer test",
+		"build": "composer validate --strict && wp-scripts build --webpack-copy-php && npm run lint && npm test && npm run zip",
+		"make-pot": "wp i18n make-pot . languages/playful-sparkle-categories-for-woocommerce.pot --exclude=node_modules,vendor,.git,tests,build",
+		"make-mo": "wp i18n make-mo languages",
+		"zip": "node scripts/package-plugin.js"
+	},
+	"devDependencies": {
+		"@wordpress/block-editor": "^20.0.0",
+		"@wordpress/blocks": "^17.1.0",
+		"@wordpress/components": "^44.0.0",
+		"@wordpress/server-side-render": "^6.0.0",
+		"@wordpress/data": "^11.1.0",
+		"@wordpress/element": "^10.4.1",
+		"@wordpress/i18n": "^7.1.0",
+		"@wordpress/scripts": "^35.0.0",
+		"adm-zip": "^0.6.1"
+	},
+	"overrides": {
+		"source-map-loader": "^5.0.0"
+	},
+	"engines": {
+		"node": ">=22.19.0",
+		"npm": ">=10.0.0"
+	},
+	"homepage": "https://github.com/playfulsparkle/playful-sparkle-categories-for-woocommerce",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/playfulsparkle/playful-sparkle-categories-for-woocommerce.git"
+	},
+	"bugs": {
+		"url": "https://github.com/playfulsparkle/playful-sparkle-categories-for-woocommerce/issues"
+	}
+}

@@ -1,0 +1,124 @@
+name: WordPress integration
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wordpress:
+    name: WordPress ${{ matrix.wordpress }} on PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - wordpress: '6.6'
+            php: '7.4'
+            woocommerce: '9.0.2'
+          - wordpress: 'latest'
+            php: '8.4'
+            woocommerce: 'latest'
+
+    services:
+      mysql:
+        image: mariadb:10.11
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: wp-cli
+
+      - name: Install database client
+        run: sudo apt-get update && sudo apt-get install --yes mariadb-client rsync
+
+      - name: Download WordPress
+        run: wp core download --path=wordpress --version=${{ matrix.wordpress }} --skip-content
+
+      - name: Create WordPress configuration
+        run: |
+          wp core config \
+            --path=wordpress \
+            --dbname=wordpress \
+            --dbuser=root \
+            --dbpass=root \
+            --dbhost=127.0.0.1 \
+            --skip-check
+
+      - name: Install WordPress
+        run: |
+          wp core install \
+            --path=wordpress \
+            --url=http://localhost \
+            --title='WooCommerce Categories Integration Test' \
+            --admin_user=admin \
+            --admin_password=password \
+            --admin_email=admin@example.com
+
+      - name: Install plugin source
+        run: |
+          plugin_path="$GITHUB_WORKSPACE/wordpress/wp-content/plugins/playful-sparkle-categories-for-woocommerce"
+          mkdir -p "$plugin_path"
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='node_modules' \
+            --exclude='dist' \
+            --exclude='vendor' \
+            ./ "$plugin_path/"
+
+      - name: Install WooCommerce
+        run: |
+          if [ "${{ matrix.woocommerce }}" = "latest" ]; then
+            wp plugin install woocommerce --activate --path=wordpress
+          else
+            wp plugin install woocommerce --version="${{ matrix.woocommerce }}" --activate --path=wordpress
+          fi
+
+      - name: Activate plugin
+        run: |
+          wp plugin activate playful-sparkle-categories-for-woocommerce \
+            --path=wordpress
+
+      - name: Run integration smoke tests
+        run: |
+          wp eval-file "$GITHUB_WORKSPACE/tests/wordpress-integration.php" \
+            --path=wordpress
+
+      - name: Configure disposable multisite
+        run: |
+          wp config set WP_ALLOW_MULTISITE true --raw --path=wordpress
+          wp core multisite-convert --title='Integration network' --skip-plugins --path=wordpress
+          wp config set MULTISITE true --raw --path=wordpress
+          wp config set SUBDOMAIN_INSTALL false --raw --path=wordpress
+          wp config set base / --type=variable --path=wordpress
+          wp config set DOMAIN_CURRENT_SITE localhost --path=wordpress
+          wp config set PATH_CURRENT_SITE / --path=wordpress
+          wp config set SITE_ID_CURRENT_SITE 1 --raw --path=wordpress
+          wp config set BLOG_ID_CURRENT_SITE 1 --raw --path=wordpress
+
+      - name: Run multisite isolation tests
+        run: |
+          wp eval-file "$GITHUB_WORKSPACE/tests/wordpress-multisite-integration.php" \
+            --path=wordpress

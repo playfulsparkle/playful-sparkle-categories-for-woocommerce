@@ -1,0 +1,193 @@
+# Copyright (C) 2026 Playful Sparkle
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Last-Translator: Playful Sparkle <hello@playfulsparkle.com>\n"
+"Language-Team: Playful Sparkle <hello@playfulsparkle.com>\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-30T15:45:07+00:00\n"
+"Project-Id-Version: Playful Sparkle Product Categories for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/playful-sparkle-categories-for-woocommerce\n"
+"X-Domain: playful-sparkle-categories-for-woocommerce\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: playful-sparkle-categories-for-woocommerce.php:3
+msgid "Playful Sparkle Product Categories for WooCommerce"
+msgstr "Playful Sparkle Product Categories for WooCommerce"
+
+#. Plugin URI of the plugin
+#: playful-sparkle-categories-for-woocommerce.php:11
+msgid "https://github.com/playfulsparkle/playful-sparkle-categories-for-woocommerce"
+msgstr "https://github.com/playfulsparkle/playful-sparkle-categories-for-woocommerce"
+
+#. Description of the plugin
+#: playful-sparkle-categories-for-woocommerce.php:4
+msgid "Display WooCommerce product subcategories in a configurable Gutenberg block and shortcode."
+msgstr "Zeigt WooCommerce-Produktunterkategorien in einem konfigurierbaren Gutenberg-Block und über einen Shortcode an."
+
+#. Author of the plugin
+#: playful-sparkle-categories-for-woocommerce.php:9
+#: playful-sparkle-categories-for-woocommerce.php:64
+msgid "Playful Sparkle"
+msgstr "Playful Sparkle"
+
+#. Author URI of the plugin
+#: playful-sparkle-categories-for-woocommerce.php:10
+msgid "https://playfulsparkle.com/"
+msgstr "https://playfulsparkle.com/"
+
+#: playful-sparkle-categories-for-woocommerce.php:45
+msgid "Playful Sparkle Product Categories for WooCommerce requires WooCommerce to be installed and active."
+msgstr "Für Playful Sparkle Product Categories for WooCommerce muss WooCommerce installiert und aktiviert sein."
+
+#: src/render.php:308
+msgid "Product categories"
+msgstr "Produktkategorien"
+
+#. translators: %d: Number of published products in the category subtree.
+#: src/render.php:331
+#, php-format
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] "%d Produkt"
+msgstr[1] "%d Produkte"
+
+#: src/edit.js:63
+msgid "Enter a whole number from 0 to 4096."
+msgstr "Geben Sie eine ganze Zahl zwischen 0 und 4096 ein."
+
+#: src/edit.js:82
+msgid "Full Size"
+msgstr "Volle Größe"
+
+#: src/edit.js:93
+msgid "Product subcategory settings"
+msgstr "Einstellungen für Produktunterkategorien"
+
+#: src/edit.js:99
+msgid "Item layout"
+msgstr "Elementlayout"
+
+#: src/edit.js:107
+msgid "Horizontal"
+msgstr "Horizontal"
+
+#: src/edit.js:114
+msgid "Vertical"
+msgstr "Vertikal"
+
+#: src/edit.js:125
+msgid "Show product counts"
+msgstr "Produktanzahl anzeigen"
+
+#: src/edit.js:135
+msgid "Hide empty categories"
+msgstr "Leere Kategorien ausblenden"
+
+#: src/edit.js:146
+msgid "Thumbnail"
+msgstr "Vorschaubild"
+
+#: src/edit.js:152
+msgid "Show category thumbnails"
+msgstr "Kategorie-Vorschaubilder anzeigen"
+
+#: src/edit.js:162
+msgid "Resolution"
+msgstr "Auflösung"
+
+#: src/edit.js:180
+msgid "Width"
+msgstr "Breite"
+
+#: src/edit.js:194
+#: src/edit.js:222
+msgid "Auto"
+msgstr "Automatisch"
+
+#: src/edit.js:208
+msgid "Height"
+msgstr "Höhe"
+
+#: src/edit.js:236
+msgid "Thumbnail border radius (px)"
+msgstr "Eckenradius des Vorschaubilds (px)"
+
+#: src/edit.js:249
+msgid "Thumbnail animation"
+msgstr "Animation des Vorschaubilds"
+
+#: src/edit.js:257
+msgid "No animation"
+msgstr "Keine Animation"
+
+#: src/edit.js:264
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+#: src/edit.js:271
+msgid "Zoom out"
+msgstr "Verkleinern"
+
+#: src/edit.js:278
+msgid "Grayscale to color"
+msgstr "Von Graustufen zu Farbe"
+
+#: src/edit.js:292
+msgid "Responsive columns"
+msgstr "Responsive Spalten"
+
+#: src/edit.js:298
+msgid "Desktop columns"
+msgstr "Desktop-Spalten"
+
+#: src/edit.js:310
+msgid "Tablet columns"
+msgstr "Tablet-Spalten"
+
+#: src/edit.js:322
+msgid "Mobile columns"
+msgstr "Mobile-Spalten"
+
+#: src/edit.js:347
+msgid "Product Subcategories"
+msgstr "Produktunterkategorien"
+
+#: src/edit.js:351
+msgid "This block displays top-level categories on the WooCommerce shop page and child categories on product category archives."
+msgstr "Dieser Block zeigt die obersten Kategorien auf der WooCommerce-Shopseite und untergeordnete Kategorien auf Produktkategorie-Archivseiten an."
+
+#: src/block.json
+msgctxt "block title"
+msgid "Product Subcategories"
+msgstr "Produktunterkategorien"
+
+#: src/block.json
+msgctxt "block description"
+msgid "Display the child categories of a WooCommerce product category with configurable thumbnails, layout, product counts and spacing."
+msgstr "Zeigt die Unterkategorien einer WooCommerce-Produktkategorie mit konfigurierbaren Vorschaubildern, Layout, Produktanzahl und Abständen an."
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "woocommerce"
+msgstr "woocommerce"
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "categories"
+msgstr "Kategorien"
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "subcategories"
+msgstr "Unterkategorien"
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "products"
+msgstr "Produkte"

@@ -34,6 +34,12 @@ jest.mock( '@wordpress/components', () => {
 jest.mock( '@wordpress/data', () => ( { useSelect: jest.fn( () => [] ) } ) );
 jest.mock( '@wordpress/server-side-render', () => jest.fn( () => null ) );
 
+/**
+ * Renders a React element into an isolated DOM container and returns its HTML.
+ *
+ * @param {import('@wordpress/element').WPElement} element Element to render.
+ * @return {string} Serialized container HTML after the temporary root is unmounted.
+ */
 function renderToString( element ) {
 	const container = document.createElement( 'div' );
 	const root = createRoot( container );

@@ -51,32 +51,32 @@ The block is dynamic: WordPress renders the category data on the server using th
 
 ### Product subcategory settings
 
-| Setting | Description |
-| --- | --- |
-| Item layout | **Horizontal** displays categories in a responsive grid. **Vertical** displays one category per row, with the thumbnail beside its text. |
-| Show product counts | Displays the published-product count for each category, including its descendants. Enabled by default. |
-| Hide empty categories | Uses WooCommerce product-category term counts to omit categories considered empty. Disabled by default. |
+| Setting               | Description                                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Item layout           | **Horizontal** displays categories in a responsive grid. **Vertical** displays one category per row, with the thumbnail beside its text. |
+| Show product counts   | Displays the published-product count for each category, including its descendants. Enabled by default.                                   |
+| Hide empty categories | Uses WooCommerce product-category term counts to omit categories considered empty. Disabled by default.                                  |
 
 ### Thumbnail settings
 
-| Setting | Description |
-| --- | --- |
-| Show category thumbnails | Shows or hides category images. Enabled by default. When disabled, the renderer does not output thumbnail markup. |
-| Resolution | Selects a registered WordPress image size. Defaults to **Thumbnail**; **Full Size** is also available. |
-| Width | Optional displayed thumbnail width in pixels, from 0 to 4096. Leave empty or use 0 for automatic sizing. |
-| Height | Optional displayed thumbnail height in pixels, from 0 to 4096. Leave empty or use 0 for automatic sizing. When custom dimensions are used, the image is contained rather than cropped. |
-| Thumbnail border radius | Sets the corner radius from 0 to 100 px. Defaults to 6 px. |
-| Thumbnail animation | Selects **No animation**, **Zoom in**, **Zoom out**, or **Grayscale to color**. Effects respond to hover and keyboard focus. Reduced-motion preferences are respected for transitions and zoom movement. |
+| Setting                  | Description                                                                                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Show category thumbnails | Shows or hides category images. Enabled by default. When disabled, the renderer does not output thumbnail markup.                                                                                        |
+| Resolution               | Selects a registered WordPress image size. Defaults to **Thumbnail**; **Full Size** is also available.                                                                                                   |
+| Width                    | Optional displayed thumbnail width in pixels, from 0 to 4096. Leave empty or use 0 for automatic sizing.                                                                                                 |
+| Height                   | Optional displayed thumbnail height in pixels, from 0 to 4096. Leave empty or use 0 for automatic sizing. When custom dimensions are used, the image is contained rather than cropped.                   |
+| Thumbnail border radius  | Sets the corner radius from 0 to 100 px. Defaults to 6 px.                                                                                                                                               |
+| Thumbnail animation      | Selects **No animation**, **Zoom in**, **Zoom out**, or **Grayscale to color**. Effects respond to hover and keyboard focus. Reduced-motion preferences are respected for transitions and zoom movement. |
 
 ### Responsive columns
 
 Column controls are available for the horizontal layout.
 
-| Setting | Range | Default |
-| --- | ---: | ---: |
-| Desktop columns | 1–6 | 4 |
-| Tablet columns | 1–4 | 2 |
-| Mobile columns | 1–2 | 1 |
+| Setting         | Range | Default |
+| --------------- | ----: | ------: |
+| Desktop columns |   1–6 |       4 |
+| Tablet columns  |   1–4 |       2 |
+| Mobile columns  |   1–2 |       1 |
 
 The vertical layout displays one category per row and does not use the responsive column settings.
 
@@ -96,21 +96,21 @@ The shortcode uses the same server-side renderer as the Gutenberg block. It foll
 
 ### Shortcode attributes
 
-| Attribute | Default | Accepted values or description |
-| --- | --- | --- |
-| `layout` | `horizontal` | `horizontal` or `vertical` |
-| `show_image` | `yes` | `yes` or `no` |
-| `thumbnail_resolution` | `thumbnail` | A registered WordPress image size, including `full` |
-| `thumbnail_width` | automatic | Optional displayed width in pixels; use a whole number from 0 to 4096 |
-| `thumbnail_height` | automatic | Optional displayed height in pixels; use a whole number from 0 to 4096 |
-| `thumbnail_border_radius` | `6` | Corner radius in pixels, from 0 to 100 |
-| `thumbnail_effect` | `zoom-in` | `none`, `zoom-in`, `zoom-out`, or `grayscale-to-color` |
-| `columns_desktop` | `4` | Desktop columns, 1–6; used with horizontal layout |
-| `columns_tablet` | `2` | Tablet columns, 1–4; used with horizontal layout |
-| `columns_mobile` | `1` | Mobile columns, 1–2; used with horizontal layout |
-| `show_count` | `yes` | `yes` or `no` |
-| `hide_empty` | `no` | `yes` or `no`; omits terms WooCommerce considers empty |
-| `category_id` | empty | Optional comma-separated allowlist of product-category term IDs for the current archive context |
+| Attribute                 | Default      | Accepted values or description                                                                  |
+| ------------------------- | ------------ | ----------------------------------------------------------------------------------------------- |
+| `layout`                  | `horizontal` | `horizontal` or `vertical`                                                                      |
+| `show_image`              | `yes`        | `yes` or `no`                                                                                   |
+| `thumbnail_resolution`    | `thumbnail`  | A registered WordPress image size, including `full`                                             |
+| `thumbnail_width`         | automatic    | Optional displayed width in pixels; use a whole number from 0 to 4096                           |
+| `thumbnail_height`        | automatic    | Optional displayed height in pixels; use a whole number from 0 to 4096                          |
+| `thumbnail_border_radius` | `6`          | Corner radius in pixels, from 0 to 100                                                          |
+| `thumbnail_effect`        | `zoom-in`    | `none`, `zoom-in`, `zoom-out`, or `grayscale-to-color`                                          |
+| `columns_desktop`         | `4`          | Desktop columns, 1–6; used with horizontal layout                                               |
+| `columns_tablet`          | `2`          | Tablet columns, 1–4; used with horizontal layout                                                |
+| `columns_mobile`          | `1`          | Mobile columns, 1–2; used with horizontal layout                                                |
+| `show_count`              | `yes`        | `yes` or `no`                                                                                   |
+| `hide_empty`              | `no`         | `yes` or `no`; omits terms WooCommerce considers empty                                          |
+| `category_id`             | empty        | Optional comma-separated allowlist of product-category term IDs for the current archive context |
 
 For compatibility with existing shortcode snippets, `thumbnail_size` and `image_size` are also accepted as aliases for `thumbnail_resolution`. When more than one is supplied, `thumbnail_resolution` takes precedence, followed by `thumbnail_size`, then `image_size`.
 

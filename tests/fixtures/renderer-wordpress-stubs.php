@@ -1,18 +1,38 @@
 <?php
+/**
+ * Minimal WordPress and WooCommerce stubs for renderer PHPUnit coverage.
+ *
+ * @package playful-sparkle-categories-for-woocommerce
+ */
 
+/** Minimal product-category term fixture. */
 class WP_Term {
 	public $term_id;
 	public $taxonomy = 'product_cat';
 	public $name;
 
+	/**
+	 * Constructs a simple category term fixture.
+	 *
+	 * @param int    $term_id Category term ID.
+	 * @param string $name    Category display name.
+	 * @return void
+	 */
 	public function __construct( $term_id, $name ) {
 		$this->term_id = $term_id;
 		$this->name = $name;
 	}
 }
 
+/** Minimal WP_Query fixture that records post-count requests. */
 class WP_Query {
 	public $found_posts;
+	/**
+	 * Builds a count fixture and records the query invocation.
+	 *
+	 * @param array $args Query arguments supplied by the renderer.
+	 * @return void
+	 */
 	public function __construct( $args ) {
 		$this->found_posts = $GLOBALS['test_counts'][ get_current_blog_id() ] ?? 0;
 		$GLOBALS['test_query_calls'] = ( $GLOBALS['test_query_calls'] ?? 0 ) + 1;

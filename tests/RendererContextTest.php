@@ -2,10 +2,18 @@
 
 use PHPUnit\Framework\TestCase;
 
+/**
+ * Covers shop, category, REST preview, and presentation renderer contexts.
+ *
+ * @package playful-sparkle-categories-for-woocommerce
+ */
 final class RendererContextTest extends TestCase {
 	/**
+	 * Verifies direct children are selected for shop and category archive contexts.
+	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
+	 * @return void
 	 */
 	public function test_shop_and_category_contexts_render_their_direct_children(): void {
 		require __DIR__ . '/fixtures/renderer-wordpress-stubs.php';
@@ -37,8 +45,11 @@ final class RendererContextTest extends TestCase {
 	}
 
 	/**
+	 * Verifies shop-preview context is honored only in REST requests.
+	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
+	 * @return void
 	 */
 	public function test_shop_post_context_is_used_only_for_rest_preview(): void {
 		require __DIR__ . '/fixtures/renderer-wordpress-stubs.php';
@@ -69,8 +80,11 @@ final class RendererContextTest extends TestCase {
 	}
 
 	/**
+	 * Verifies hide-empty filtering is independent for block and shortcode rendering.
+	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
+	 * @return void
 	 */
 	public function test_hide_empty_is_independent_for_block_and_shortcode(): void {
 		$GLOBALS['test_load_plugin'] = true;
@@ -109,8 +123,11 @@ final class RendererContextTest extends TestCase {
 	}
 
 	/**
+	 * Verifies validated thumbnail presentation options reach block and shortcode markup.
+	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
+	 * @return void
 	 */
 	public function test_thumbnail_options_are_rendered_for_block_and_shortcode(): void {
 		$GLOBALS['test_load_plugin'] = true;
@@ -171,8 +188,11 @@ final class RendererContextTest extends TestCase {
 	}
 
 	/**
+	 * Verifies current and legacy thumbnail-size attributes resolve consistently.
+	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
+	 * @return void
 	 */
 	public function test_thumbnail_resolution_accepts_new_and_legacy_attributes(): void {
 		$GLOBALS['test_load_plugin'] = true;

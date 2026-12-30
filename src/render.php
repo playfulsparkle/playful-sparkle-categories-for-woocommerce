@@ -9,6 +9,16 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/validate.php';
 
+/**
+ * Retrieves or invalidates a per-blog cache-generation token.
+ *
+ * The token scopes child, descendant, and product-count transient keys. Invalidation
+ * creates a unique value once per request and stores it for one hour.
+ *
+ * @param string $group      Cache scope: taxonomy or count.
+ * @param bool   $invalidate Whether to advance the generation for this scope.
+ * @return string Current or newly invalidated cache-generation token.
+ */
 function playful_sparkle_wc_categories_cache_generation( $group = 'taxonomy', $invalidate = false ) {
 	static $generations = array();
 	$blog_id = (int) get_current_blog_id();
@@ -34,6 +44,16 @@ function playful_sparkle_wc_categories_cache_generation( $group = 'taxonomy', $i
 	return $generations[ $request_key ]['version'];
 }
 
+/**
+ * Retrieves immediate product-category children for a parent term.
+ *
+ * Results are cached in the WordPress transient API and in a per-request static cache.
+ * The cache key includes the current blog and taxonomy/count generation values.
+ *
+ * @param int  $parent_id Product-category term ID, or 0 for top-level categories.
+ * @param bool $hide_empty Whether to exclude categories without published products.
+ * @return WP_Term[] Direct child terms sorted by name; empty on query failure.
+ */
 function playful_sparkle_wc_categories_get_children( $parent_id, $hide_empty = false ) {
 	static $request_cache = array();
 	$key = (int) $parent_id;
@@ -74,6 +94,12 @@ function playful_sparkle_wc_categories_get_children( $parent_id, $hide_empty = f
 	return $children;
 }
 
+/**
+ * Retrieves a category term and all of its descendants.
+ *
+ * @param int $term_id Product-category term ID.
+ * @return int[] Unique term IDs containing the requested term and descendants.
+ */
 function playful_sparkle_wc_categories_get_descendant_ids( $term_id ) {
 	static $request_cache = array();
 	$term_id = absint( $term_id );
@@ -107,6 +133,15 @@ function playful_sparkle_wc_categories_get_descendant_ids( $term_id ) {
 	return $ids;
 }
 
+/**
+ * Counts published products assigned to a category subtree.
+ *
+ * The count includes the category itself and all descendant category IDs. It uses
+ * a WordPress product query and caches the found post count for one hour.
+ *
+ * @param int $term_id Root product-category term ID.
+ * @return int Number of published products in the category subtree.
+ */
 function playful_sparkle_wc_categories_get_deep_count( $term_id ) {
 	static $request_cache = array();
 	$term_id = absint( $term_id );
@@ -151,6 +186,16 @@ function playful_sparkle_wc_categories_get_deep_count( $term_id ) {
 	return $count;
 }
 
+/**
+ * Resolves a category thumbnail attachment ID from supported metadata sources.
+ *
+ * The WooCommerce thumbnail metadata key is checked first, followed by the
+ * category_image_id key and the legacy z_taxonomy_image option.
+ *
+ * @param WP_Term $term       Product-category term.
+ * @param string  $image_size Registered image-size slug (used by callers for validation context).
+ * @return int Attachment post ID, or 0 when no valid image attachment is found.
+ */
 function playful_sparkle_wc_categories_get_image_attachment_id( $term, $image_size ) {
 	$attachment_id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
 	if ( $attachment_id <= 0 ) {
@@ -165,6 +210,13 @@ function playful_sparkle_wc_categories_get_image_attachment_id( $term, $image_si
 	return $attachment_id;
 }
 
+/**
+ * Builds category thumbnail markup or the WooCommerce placeholder.
+ *
+ * @param WP_Term $term       Product-category term.
+ * @param string  $image_size Registered WordPress image-size slug.
+ * @return string Escaped attachment or placeholder markup, or an empty string.
+ */
 function playful_sparkle_wc_categories_render_image( $term, $image_size ) {
 	$attachment_id = playful_sparkle_wc_categories_get_image_attachment_id( $term, $image_size );
 	$attributes = array(
@@ -180,6 +232,15 @@ function playful_sparkle_wc_categories_render_image( $term, $image_size ) {
 	return '';
 }
 
+/**
+ * Primes WordPress object caches for category and attachment images.
+ *
+ * This batch-primes term metadata and attachment posts used while rendering a child
+ * category list, reducing repeated database lookups.
+ *
+ * @param array<int, WP_Term|mixed> $children Candidate child terms.
+ * @return void
+ */
 function playful_sparkle_wc_categories_prime_images( $children ) {
 	$term_ids = array();
 	foreach ( $children as $child ) {
@@ -219,10 +280,28 @@ function playful_sparkle_wc_categories_prime_images( $children ) {
 /**
  * Shared block and shortcode renderer.
  *
- * @param array $raw_attributes Block or mapped shortcode attributes.
- * @param bool  $shortcode      Whether this is shortcode output.
- * @param bool  $preview_shop   Whether to preview the shop page in the editor.
- * @return string
+ * Validates presentation attributes, determines the current category or shop context,
+ * queries direct children, and produces accessible, escaped list markup. The function
+ * returns an empty string outside a supported context or when no children are available.
+ *
+ * @param array{
+ *     layout?: string,
+ *     showImage?: bool|string|int,
+ *     thumbnailResolution?: string,
+ *     thumbnailWidth?: int|string,
+ *     thumbnailHeight?: int|string,
+ *     thumbnailBorderRadius?: int|float|string,
+ *     thumbnailEffect?: string,
+ *     columnsDesktop?: int|float|string,
+ *     columnsTablet?: int|float|string,
+ *     columnsMobile?: int|float|string,
+ *     showCount?: bool|string|int,
+ *     hideEmpty?: bool|string|int,
+ *     categoryId?: int[]|string
+ * }|mixed $raw_attributes Block or mapped shortcode attributes.
+ * @param bool $shortcode    Whether to render shortcode wrapper attributes instead of block wrapper attributes.
+ * @param bool $preview_shop Whether to treat the WooCommerce shop page as a root context in REST preview.
+ * @return string Escaped category navigation markup, or an empty string.
  */
 function playful_sparkle_wc_categories_render( $raw_attributes, $shortcode = false, $preview_shop = false ) {
 	if ( ! playful_sparkle_wc_categories_is_available() ) {

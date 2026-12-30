@@ -14,6 +14,14 @@ const excludedDirectories = new Set( [
 	'vendor',
 ] );
 
+/**
+ * Recursively finds PHP source and test files under a directory.
+ *
+ * Excludes generated output and dependency directories.
+ *
+ * @param {string} directory Absolute directory to inspect.
+ * @returns {string[]} Absolute PHP file paths.
+ */
 function findPhpFiles( directory ) {
 	const files = [];
 

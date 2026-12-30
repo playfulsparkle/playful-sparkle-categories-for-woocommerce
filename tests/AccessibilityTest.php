@@ -2,10 +2,18 @@
 
 use PHPUnit\Framework\TestCase;
 
+/**
+ * Verifies the category list markup remains keyboard and screen-reader accessible.
+ *
+ * @package playful-sparkle-categories-for-woocommerce
+ */
 final class AccessibilityTest extends TestCase {
 	/**
+	 * Checks that each category item exposes one meaningful accessible link.
+	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
+	 * @return void
 	 */
 	public function test_category_navigation_has_one_accessible_link_per_item(): void {
 		require __DIR__ . '/fixtures/renderer-wordpress-stubs.php';

@@ -22,6 +22,33 @@ import ServerSideRender from '@wordpress/server-side-render';
 
 const pixelUnits = [ { value: 'px', label: 'px' } ];
 
+/**
+ * Product subcategory block attributes and editor controls.
+ *
+ * @typedef {Object} CategoryBlockAttributes
+ * @property {'horizontal'|'vertical'}                          [layout='horizontal']             Category-grid layout.
+ * @property {boolean}                                          [showImage=true]                  Whether category thumbnails are rendered.
+ * @property {string}                                           [thumbnailResolution='thumbnail'] Registered WordPress image-size slug.
+ * @property {number}                                           [thumbnailWidth=0]                Thumbnail width in pixels, or 0 for automatic width.
+ * @property {number}                                           [thumbnailHeight=0]               Thumbnail height in pixels, or 0 for automatic height.
+ * @property {number}                                           [thumbnailBorderRadius=6]         Thumbnail corner radius in pixels.
+ * @property {'none'|'zoom-in'|'zoom-out'|'grayscale-to-color'} [thumbnailEffect='zoom-in']       Thumbnail hover effect.
+ * @property {number}                                           [columnsDesktop=4]                Desktop column count for horizontal layout.
+ * @property {number}                                           [columnsTablet=2]                 Tablet column count for horizontal layout.
+ * @property {number}                                           [columnsMobile=1]                 Mobile column count for horizontal layout.
+ * @property {boolean}                                          [showCount=true]                  Whether published product counts are shown.
+ * @property {boolean}                                          [hideEmpty=false]                 Whether categories without published products are omitted.
+ */
+
+/**
+ * Renders the block inspector and server-side category preview.
+ *
+ * @param {Object}                              props               Block edit properties supplied by Gutenberg.
+ * @param {CategoryBlockAttributes}             props.attributes    Current block attributes.
+ * @param {(update: Object<string, *>) => void} props.setAttributes Gutenberg attribute updater.
+ * @param {{postId?: number}}                   [props.context]     Editor context, including the current post ID when available.
+ * @return {import('@wordpress/element').WPElement} Block controls and server-side preview.
+ */
 export default function Edit( { attributes, setAttributes, context } ) {
 	const blockProps = useBlockProps();
 	const {
@@ -39,6 +66,13 @@ export default function Edit( { attributes, setAttributes, context } ) {
 		hideEmpty,
 	} = attributes;
 	const [ dimensionErrors, setDimensionErrors ] = useState( {} );
+	/**
+	 * Validates and applies a pixel-dimension block attribute.
+	 *
+	 * @param {'thumbnailWidth'|'thumbnailHeight'} attribute Attribute key to update.
+	 * @param {string|number|undefined}            value     UnitControl value.
+	 * @return {void}
+	 */
 	const updateDimension = ( attribute, value ) => {
 		const quantity =
 			typeof value === 'string' && value.endsWith( 'px' )
@@ -58,6 +92,12 @@ export default function Edit( { attributes, setAttributes, context } ) {
 			setAttributes( { [ attribute ]: quantity === '' ? 0 : number } );
 		}
 	};
+	/**
+	 * Produces validation help text for a pixel-dimension control.
+	 *
+	 * @param {'thumbnailWidth'|'thumbnailHeight'} attribute Attribute key to inspect.
+	 * @return {string|undefined} Validation message or undefined when the value is valid.
+	 */
 	const dimensionHelp = ( attribute ) =>
 		dimensionErrors[ attribute ]
 			? __(

@@ -2,10 +2,18 @@
 
 use PHPUnit\Framework\TestCase;
 
+/**
+ * Covers cache generations and shortcode/hook behavior.
+ *
+ * @package playful-sparkle-categories-for-woocommerce
+ */
 final class CacheAndShortcodeTest extends TestCase {
 	/**
+	 * Verifies request caches are isolated by blog and invalidation generation.
+	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
+	 * @return void
 	 */
 	public function test_request_caches_follow_blog_and_generation(): void {
 		$GLOBALS['test_load_plugin'] = true;
@@ -35,8 +43,11 @@ final class CacheAndShortcodeTest extends TestCase {
 	}
 
 	/**
+	 * Verifies taxonomy, status, term-count, and relationship hooks invalidate cache scopes.
+	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
+	 * @return void
 	 */
 	public function test_invalidation_hooks_filter_taxonomy_status_and_relationships(): void {
 		$GLOBALS['test_load_plugin'] = true;
@@ -70,8 +81,11 @@ final class CacheAndShortcodeTest extends TestCase {
 	}
 
 	/**
+	 * Verifies shortcode styles, allowlists, and removed attribute compatibility.
+	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
+	 * @return void
 	 */
 	public function test_shortcode_styles_and_allowlist(): void {
 		$GLOBALS['test_load_plugin'] = true;
@@ -100,8 +114,11 @@ final class CacheAndShortcodeTest extends TestCase {
 	}
 
 	/**
+	 * Verifies image metadata and posts are primed only when thumbnails are enabled.
+	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
+	 * @return void
 	 */
 	public function test_images_are_primed_in_batches_only_when_enabled(): void {
 		require __DIR__ . '/fixtures/renderer-wordpress-stubs.php';

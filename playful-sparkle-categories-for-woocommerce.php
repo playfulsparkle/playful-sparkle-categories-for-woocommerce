@@ -161,6 +161,16 @@ function playful_sparkle_wc_categories_term_count_changed( $term_taxonomy_id, $t
 }
 add_action( 'edited_term_taxonomy', 'playful_sparkle_wc_categories_term_count_changed', 10, 2 );
 
+/**
+ * Tracks whether an active product status transition should suppress count invalidation.
+ *
+ * The static stack keeps the skip state isolated to a single transition lifecycle.
+ * WordPress invokes the push and pop operations around the same status hook pair.
+ *
+ * @param string $operation Operation to perform: push, pop, or changed.
+ * @param bool   $skip      Initial skip state for a pushed transition context.
+ * @return bool Whether the current transition context is marked to skip invalidation.
+ */
 function playful_sparkle_wc_categories_transition_context( $operation, $skip = false ) {
 	static $stack = array();
 	if ( 'push' === $operation ) {
@@ -192,11 +202,29 @@ function playful_sparkle_wc_categories_product_status_changed( $new_status, $old
 }
 add_action( 'transition_post_status', 'playful_sparkle_wc_categories_product_status_changed', 1, 3 );
 
+/**
+ * Closes the transition context opened by the product status callback.
+ *
+ * Hooked to transition_post_status with a maximum priority so context cleanup runs
+ * after the status-change invalidation callback.
+ *
+ * @return void
+ */
 function playful_sparkle_wc_categories_product_status_finished() {
 	playful_sparkle_wc_categories_transition_context( 'pop' );
 }
 add_action( 'transition_post_status', 'playful_sparkle_wc_categories_product_status_finished', PHP_INT_MAX, 0 );
 
+/**
+ * Invalidates published product counts after a product post is deleted.
+ *
+ * Hooked to the deleted_post action. Draft and private products do not invalidate
+ * the published-product cache because they are excluded from the rendered count.
+ *
+ * @param int     $post_id Deleted post ID.
+ * @param WP_Post $post    Deleted post object.
+ * @return void
+ */
 function playful_sparkle_wc_categories_product_deleted( $post_id, $post ) {
 	if ( 'product' === $post->post_type && 'publish' === $post->post_status ) {
 		playful_sparkle_wc_categories_cache_generation( 'count', true );
@@ -204,6 +232,17 @@ function playful_sparkle_wc_categories_product_deleted( $post_id, $post ) {
 }
 add_action( 'deleted_post', 'playful_sparkle_wc_categories_product_deleted', 10, 2 );
 
+/**
+ * Invalidates published product counts after category relationships are added or removed.
+ *
+ * Hooked to added_term_relationship and deleted_term_relationships. The callback
+ * also marks the active status-transition context as changed when applicable.
+ *
+ * @param int          $object_id          Related object ID.
+ * @param int[]        $term_taxonomy_ids  Term taxonomy IDs affected by the relationship change.
+ * @param string       $taxonomy           Taxonomy name.
+ * @return void
+ */
 function playful_sparkle_wc_categories_relationship_mutated( $object_id, $term_taxonomy_ids, $taxonomy ) {
 	if ( 'product_cat' === $taxonomy && 'product' === get_post_type( $object_id ) && 'publish' === get_post_status( $object_id ) ) {
 		playful_sparkle_wc_categories_transition_context( 'changed' );

@@ -1,6 +1,13 @@
 <?php
+/**
+ * Minimal WordPress hook and block-registry stubs for PHPUnit coverage.
+ *
+ * @package playful-sparkle-categories-for-woocommerce
+ */
 
+/** WooCommerce availability fixture. */
 class WooCommerce {}
+/** Minimal block registry fixture exposing registered style handles. */
 class WP_Block_Type_Registry {
 	public static function get_instance() { return new self(); }
 	public function get_registered( $name ) { return (object) array( 'style_handles' => array( 'test-block-style' ) ); }

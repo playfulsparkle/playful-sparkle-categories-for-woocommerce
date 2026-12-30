@@ -5,7 +5,10 @@
 
 .ps-wc-categories__grid {
 	display: grid;
-	grid-template-columns: repeat(var(--ps-wc-mobile-columns, 1), minmax(0, 1fr));
+	grid-template-columns: repeat(
+		var(--ps-wc-mobile-columns, 1),
+		minmax(0, 1fr)
+	);
 	gap: 24px;
 	margin: 0;
 	padding: 0;
@@ -32,11 +35,21 @@
 
 /* Leave room for the category text when a thumbnail width is set. */
 .ps-wc-categories--thumbnail-width .ps-wc-categories__item,
-.ps-wc-categories--layout-vertical.ps-wc-categories--thumbnail-width .ps-wc-categories__item {
-	grid-template-columns: minmax(0, min(var(--ps-wc-thumbnail-width), max(0px, 100% - 12px - min(72px, 40%)))) minmax(0, 1fr);
+.ps-wc-categories--layout-vertical.ps-wc-categories--thumbnail-width
+	.ps-wc-categories__item {
+	grid-template-columns:
+		minmax(
+			0,
+			min(
+				var(--ps-wc-thumbnail-width),
+				max(0px, 100% - 12px - min(72px, 40%))
+			)
+		)
+		minmax(0, 1fr);
 }
 
-.ps-wc-categories--layout-vertical.ps-wc-categories--thumbnail-width .ps-wc-categories__item {
+.ps-wc-categories--layout-vertical.ps-wc-categories--thumbnail-width
+	.ps-wc-categories__item {
 	min-width: min(100%, calc(var(--ps-wc-thumbnail-width) + 84px));
 }
 
@@ -53,7 +66,9 @@
 	height: auto;
 	aspect-ratio: 1;
 	object-fit: cover;
-	transition: transform 180ms ease, filter 180ms ease;
+	transition:
+		transform 180ms ease,
+		filter 180ms ease;
 }
 
 .ps-wc-categories--thumbnail-dimensions .ps-wc-categories__image {
@@ -62,8 +77,12 @@
 	object-fit: contain;
 }
 
-.ps-wc-categories--effect-zoom-in .ps-wc-categories__thumbnail:hover .ps-wc-categories__image,
-.ps-wc-categories--effect-zoom-in .ps-wc-categories__item:focus-within .ps-wc-categories__image {
+.ps-wc-categories--effect-zoom-in
+	.ps-wc-categories__thumbnail:hover
+	.ps-wc-categories__image,
+.ps-wc-categories--effect-zoom-in
+	.ps-wc-categories__item:focus-within
+	.ps-wc-categories__image {
 	transform: scale(1.03);
 }
 
@@ -71,8 +90,12 @@
 	transform: scale(1.03);
 }
 
-.ps-wc-categories--effect-zoom-out .ps-wc-categories__thumbnail:hover .ps-wc-categories__image,
-.ps-wc-categories--effect-zoom-out .ps-wc-categories__item:focus-within .ps-wc-categories__image {
+.ps-wc-categories--effect-zoom-out
+	.ps-wc-categories__thumbnail:hover
+	.ps-wc-categories__image,
+.ps-wc-categories--effect-zoom-out
+	.ps-wc-categories__item:focus-within
+	.ps-wc-categories__image {
 	transform: scale(1);
 }
 
@@ -80,8 +103,12 @@
 	filter: grayscale(1);
 }
 
-.ps-wc-categories--effect-grayscale-to-color .ps-wc-categories__thumbnail:hover .ps-wc-categories__image,
-.ps-wc-categories--effect-grayscale-to-color .ps-wc-categories__item:focus-within .ps-wc-categories__image {
+.ps-wc-categories--effect-grayscale-to-color
+	.ps-wc-categories__thumbnail:hover
+	.ps-wc-categories__image,
+.ps-wc-categories--effect-grayscale-to-color
+	.ps-wc-categories__item:focus-within
+	.ps-wc-categories__image {
 	filter: grayscale(0);
 }
 
@@ -117,30 +144,41 @@
 }
 
 @media (min-width: 600px) {
-
 	.ps-wc-categories__grid {
-		grid-template-columns: repeat(var(--ps-wc-tablet-columns, 2), minmax(0, 1fr));
+		grid-template-columns: repeat(
+			var(--ps-wc-tablet-columns, 2),
+			minmax(0, 1fr)
+		);
 	}
 }
 
 @media (min-width: 782px) {
-
 	.ps-wc-categories__grid {
-		grid-template-columns: repeat(var(--ps-wc-desktop-columns, 4), minmax(0, 1fr));
+		grid-template-columns: repeat(
+			var(--ps-wc-desktop-columns, 4),
+			minmax(0, 1fr)
+		);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-
 	.ps-wc-categories__image {
 		transition: none;
 	}
 
 	.ps-wc-categories--effect-zoom-out .ps-wc-categories__image,
-	.ps-wc-categories--effect-zoom-out .ps-wc-categories__thumbnail:hover .ps-wc-categories__image,
-	.ps-wc-categories--effect-zoom-out .ps-wc-categories__item:focus-within .ps-wc-categories__image,
-	.ps-wc-categories--effect-zoom-in .ps-wc-categories__thumbnail:hover .ps-wc-categories__image,
-	.ps-wc-categories--effect-zoom-in .ps-wc-categories__item:focus-within .ps-wc-categories__image {
+	.ps-wc-categories--effect-zoom-out
+		.ps-wc-categories__thumbnail:hover
+		.ps-wc-categories__image,
+	.ps-wc-categories--effect-zoom-out
+		.ps-wc-categories__item:focus-within
+		.ps-wc-categories__image,
+	.ps-wc-categories--effect-zoom-in
+		.ps-wc-categories__thumbnail:hover
+		.ps-wc-categories__image,
+	.ps-wc-categories--effect-zoom-in
+		.ps-wc-categories__item:focus-within
+		.ps-wc-categories__image {
 		transform: none;
 	}
 }

@@ -29,10 +29,24 @@ const requiredFiles = [
 	'LICENSE',
 ];
 
+/**
+ * Stops packaging and reports an installation invariant violation.
+ *
+ * @param {string} message Validation failure description.
+ * @returns {never} Throws an Error to the surrounding packaging handler.
+ * @throws {Error} Always throws with the supplied message.
+ */
 function fail( message ) {
 	throw new Error( message );
 }
 
+/**
+ * Verifies that an installation file is regular and remains inside the repository.
+ *
+ * @param {string} file Absolute source file path.
+ * @returns {void}
+ * @throws {Error} If the path is missing, symlinked, or outside the project root.
+ */
 function requireProjectFile( file ) {
 	const realRoot = fs.realpathSync( root );
 	if (
@@ -43,6 +57,12 @@ function requireProjectFile( file ) {
 	}
 }
 
+/**
+ * Checks plugin name, slug, version, and distribution metadata consistency.
+ *
+ * @returns {void}
+ * @throws {Error} If package metadata or the readme size is invalid.
+ */
 function validateMetadata() {
 	const pluginHeader = fs.readFileSync(
 		path.join( root, `${ pluginSlug }.php` ),
@@ -91,6 +111,12 @@ function validateMetadata() {
 	}
 }
 
+/**
+ * Copies maintained plugin files and optional translation files into a staging directory.
+ *
+ * @returns {void}
+ * @throws {Error} If required files or directories are unavailable.
+ */
 function copyPluginFiles() {
 	fs.mkdirSync( pluginDirectory, { recursive: true } );
 
@@ -150,6 +176,14 @@ function copyPluginFiles() {
 	}
 }
 
+/**
+ * Recursively copies a source directory while excluding generated PHP duplicates.
+ *
+ * @param {string} source Absolute source directory.
+ * @param {string} destination Absolute destination directory.
+ * @returns {void}
+ * @throws {Error} If an unsupported entry or packaging invariant is encountered.
+ */
 function copyDirectory( source, destination ) {
 	fs.mkdirSync( destination, { recursive: true } );
 
@@ -175,6 +209,12 @@ function copyDirectory( source, destination ) {
 	}
 }
 
+/**
+ * Creates the staged ZIP archive and its SHA-256 checksum.
+ *
+ * @returns {{archiveSize: number, digest: string}} Final archive size and hexadecimal digest.
+ * @throws {Error} If the archive or required entries are invalid.
+ */
 function createZip() {
 	const stagedArchive = path.join( stagingDirectory, `${ pluginSlug }.zip` );
 	const stagedChecksum = `${ stagedArchive }.sha256`;

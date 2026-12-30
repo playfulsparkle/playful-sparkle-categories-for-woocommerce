@@ -21,8 +21,15 @@ $assert = static function ( $condition, $message ) use ( &$failures ) {
 
 $block_name = 'playful-sparkle-categories-for-woocommerce/product-subcategories';
 $block = WP_Block_Type_Registry::get_instance()->get_registered( $block_name );
-$assert( $block instanceof WP_Block_Type, 'The Product Subcategories block is registered.' );
-$assert( shortcode_exists( 'playful_sparkle_product_subcategories' ), 'The public shortcode is registered.' );
+$assert( function_exists( 'playful_sparkle_wc_categories_render' ), 'The product categories plugin is not loaded.' );
+$assert( class_exists( 'WooCommerce' ), 'WooCommerce is not loaded.' );
+$assert( $block instanceof WP_Block_Type, 'The Product Subcategories block is not registered.' );
+$assert( shortcode_exists( 'playful_sparkle_product_subcategories' ), 'The public shortcode is not registered.' );
+
+if ( $failures ) {
+	fwrite( STDERR, implode( "\n", $failures ) . "\n" );
+	exit( 1 );
+}
 
 $original_query = $GLOBALS['wp_query'];
 global $wp_styles;

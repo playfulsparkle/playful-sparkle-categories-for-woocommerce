@@ -5,8 +5,7 @@
 
 .ps-wc-categories__grid {
 	display: grid;
-	grid-template-columns:
- repeat(var(--ps-wc-mobile-columns, 1), minmax(0, 1fr));
+	grid-template-columns: repeat(var(--ps-wc-mobile-columns, 1), minmax(0, 1fr));
 	gap: 24px;
 	margin: 0;
 	padding: 0;
@@ -138,16 +137,14 @@
 @media (min-width: 600px) {
 
 	.ps-wc-categories__grid {
-		grid-template-columns:
- repeat(var(--ps-wc-tablet-columns, 2), minmax(0, 1fr));
+		grid-template-columns: repeat(var(--ps-wc-tablet-columns, 2), minmax(0, 1fr));
 	}
 }
 
 @media (min-width: 782px) {
 
 	.ps-wc-categories__grid {
-		grid-template-columns:
- repeat(var(--ps-wc-desktop-columns, 4), minmax(0, 1fr));
+		grid-template-columns: repeat(var(--ps-wc-desktop-columns, 4), minmax(0, 1fr));
 	}
 }
 

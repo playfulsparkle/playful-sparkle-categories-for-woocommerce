@@ -1,83 +1,75 @@
-=== Playful Sparkle Product Categories for WooCommerce ===
+=== Playful Sparkle Categories for WooCommerce ===
 Contributors: playfulsparkle
 Tags: woocommerce, product categories, subcategories, gutenberg, category grid
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Requires Plugins: woocommerce
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Display configurable WooCommerce category grids and lists on shop pages and category archives.
+Display WooCommerce categories in a responsive grid or vertical list on shop pages and product-category archives.
 
 == Description ==
 
-Playful Sparkle Product Categories for WooCommerce displays top-level product categories on the WooCommerce shop page and direct child categories on product category archives.
+The plugin displays top-level product categories on the WooCommerce shop page and direct child categories on product-category archives. Add the dynamic Product Subcategories block from the Playful Sparkle collection or use the [playful_sparkle_product_subcategories] shortcode.
 
-Use the Product Subcategories block from the Playful Sparkle block collection, or insert the [playful_sparkle_product_subcategories] shortcode in a shortcode-enabled content area.
-
-Configure horizontal or vertical layouts, category thumbnails, image dimensions, thumbnail effects, responsive columns, product counts, and empty-category visibility.
-
-Product counts include published WooCommerce products assigned directly to a displayed category or to any of its descendants. The plugin uses WordPress image rendering for responsive image markup and WooCommerce's category-image fallbacks.
-
-The block and shortcode use the current query context. On the shop page, they display top-level product categories. On a product category archive, they display the current category's direct children. Elsewhere, the frontend returns no output.
+Choose a horizontal grid or vertical list, configure thumbnails and responsive columns, show published-product counts, and optionally hide empty categories. Both methods use the current query context and return no output outside supported shop-page and product-category archive contexts. The plugin requires WooCommerce to be installed and active.
 
 == Features ==
 
 * Dynamic Gutenberg block: playful-sparkle-categories-for-woocommerce/product-subcategories.
 * Shortcode: [playful_sparkle_product_subcategories].
-* Top-level categories on the WooCommerce shop page.
-* Direct child categories on product category archives.
-* Horizontal responsive grid or vertical list layout.
-* Optional category thumbnails and registered WordPress image sizes.
-* Optional thumbnail width, height, and border radius controls.
+* Top-level product categories on the WooCommerce shop page.
+* Direct child categories on product-category archives, ordered by name.
+* Horizontal responsive grid or vertical one-category-per-row layout.
+* Optional category thumbnails with registered WordPress image sizes, including Full Size.
+* Optional thumbnail width, height and border-radius controls.
 * Thumbnail effects: none, zoom in, zoom out, or grayscale to color.
-* Responsive desktop, tablet, and mobile columns for the horizontal layout.
-* Optional deep counts of published products in each category subtree.
+* Responsive desktop, tablet and mobile columns for the horizontal layout.
+* Optional published-product counts, including products in descendant categories.
 * Optional filtering of categories WooCommerce considers empty.
-* Category image fallbacks and WooCommerce placeholder support.
-* Theme-independent CSS and no frontend JavaScript.
-* Accessible category navigation with decorative thumbnails excluded from duplicate link announcements.
+* WooCommerce category-image fallbacks and placeholder images.
+* Accessible category navigation, reduced-motion handling and no frontend JavaScript.
+* One-hour caches for category terms and product counts, with relevant cache invalidation.
+* German, Hungarian and Slovak translations.
 
 == Installation ==
 
-1. Upload the plugin ZIP through Plugins > Add New Plugin > Upload Plugin, or extract the plugin folder into /wp-content/plugins/.
-2. Install and activate WooCommerce if it is not already active.
-3. Activate Playful Sparkle Product Categories for WooCommerce.
-4. Edit the WooCommerce shop page or a product category archive template.
-5. Insert the Product Subcategories block from the Playful Sparkle block collection.
+1. Install and activate WooCommerce.
+2. Upload the plugin ZIP through Plugins > Add New Plugin > Upload Plugin.
+3. Activate Playful Sparkle Categories for WooCommerce.
+4. Edit the WooCommerce shop page or a product-category archive template.
+5. Insert Product Subcategories from the Playful Sparkle block collection.
 6. Configure the block settings and save the page or template.
 
-WooCommerce is required. If WooCommerce is inactive, the plugin does not register its block or shortcode and displays an administration notice to users who can activate plugins.
+If WooCommerce is inactive, the block and shortcode are not registered. An administration notice is shown to users who can activate plugins.
 
 == Block Settings ==
 
 = Product subcategory settings =
 
-* Item layout: Horizontal displays categories in a responsive grid. Vertical displays one category per row, with the thumbnail beside its text.
-* Show product counts: Displays published-product counts, including products in descendant categories. Enabled by default.
-* Hide empty categories: Uses WooCommerce product-category term counts to omit categories considered empty. Disabled by default.
+* Item layout: Horizontal displays a responsive grid. Vertical displays one category per row, with the thumbnail beside its text.
+* Show product counts: Displays published-product counts for each category, including products assigned to descendants. Enabled by default.
+* Hide empty categories: Uses WooCommerce product-category term counts to omit categories WooCommerce considers empty. Disabled by default.
 
 = Thumbnail settings =
 
 * Show category thumbnails: Enabled by default. When disabled, thumbnail markup is not rendered.
 * Resolution: Select a registered WordPress image size. Thumbnail is the default; Full Size is also available.
-* Width and height: Optional displayed dimensions from 0 to 4096 pixels. Leave empty or use 0 for automatic sizing. When custom dimensions are used, the image is contained rather than cropped.
+* Width and height: Optional displayed dimensions from 0 to 4096 pixels. Leave empty or use 0 for automatic sizing. Custom dimensions use contained rather than cropped images.
 * Thumbnail border radius: 0–100 px; 6 px by default.
 * Thumbnail animation: No animation, Zoom in (default), Zoom out, or Grayscale to color. Effects respond to hover and keyboard focus. Reduced-motion preferences are respected for transitions and zoom movement.
 
 = Responsive columns =
 
-Column controls apply to the horizontal layout.
+Column controls apply to the horizontal layout only.
 
 * Desktop columns: 1–6; 4 by default.
 * Tablet columns: 1–4; 2 by default.
 * Mobile columns: 1–2; 1 by default.
 
-The vertical layout displays one category per row and does not use the responsive column settings.
-
-The block also supports Gutenberg Wide and Full alignment, anchors, and margin controls.
+The vertical layout displays one category per row. The block supports Gutenberg Wide and Full alignment, anchors and native margin controls. It does not add a separate control for the gap between category items.
 
 == Shortcode ==
 
@@ -93,76 +85,68 @@ Supported attributes:
 * thumbnail_width: Optional displayed width from 0 to 4096 pixels. Default: automatic.
 * thumbnail_height: Optional displayed height from 0 to 4096 pixels. Default: automatic.
 * thumbnail_border_radius: Corner radius from 0 to 100 pixels. Default: 6.
-* thumbnail_effect: none, zoom-in, zoom-out, or grayscale-to-color. Default: zoom-in.
-* columns_desktop: 1–6. Default: 4.
-* columns_tablet: 1–4. Default: 2.
-* columns_mobile: 1–2. Default: 1.
+* thumbnail_effect: none, zoom-in, zoom-out or grayscale-to-color. Default: zoom-in.
+* columns_desktop: 1–6. Default: 4. Horizontal layout only.
+* columns_tablet: 1–4. Default: 2. Horizontal layout only.
+* columns_mobile: 1–2. Default: 1. Horizontal layout only.
 * show_count: yes or no. Default: yes.
 * hide_empty: yes or no. Default: no.
-* category_id: Optional comma-separated allowlist of product-category term IDs for the current archive context.
+* category_id: Optional comma-separated allowlist of product-category term IDs for the current product-category archive.
 
-The category_id attribute restricts output to the listed current archive term IDs. It does not select a parent category or change the current query context. A nonempty list with no valid IDs produces no output.
+The shortcode follows the current query context. category_id only allowlists the current product-category archive term; it cannot select a parent category or change context. A non-matching or invalid allowlist returns no output. It does not select categories on the shop page.
 
-For existing shortcode snippets, thumbnail_size and image_size are also accepted as aliases for thumbnail_resolution. If more than one is supplied, thumbnail_resolution takes precedence, followed by thumbnail_size and then image_size.
+For compatibility with existing shortcode snippets, thumbnail_size and image_size are also accepted as aliases for thumbnail_resolution. If more than one is supplied, thumbnail_resolution takes precedence, followed by thumbnail_size and then image_size.
 
-== Product Counts ==
+== Product Counts and Category Images ==
 
-When enabled, each displayed child category receives a count of published WooCommerce products assigned directly to that category or to any of its descendants.
+Each count includes published WooCommerce products assigned directly to the displayed category or any descendant. Draft and other non-published products are excluded. Disabling counts skips the deep-count query.
 
-The count query retrieves only the minimum result data required and uses the query's total-result count. It does not load the complete matching product collection into PHP. When Show product counts is disabled, deep-count queries are skipped.
+The renderer selects the first non-empty image ID from WooCommerce thumbnail_id term metadata, category_image_id term metadata, or the legacy z_taxonomy_image_{term_id} option, in that order. It validates the selected attachment and uses the WooCommerce placeholder if it is not a valid image. WordPress generates the responsive image markup and applicable attributes. Disabling thumbnails removes image output.
 
-== Category Images ==
+== Accessibility and Caching ==
 
-The plugin checks category image sources in this order:
+Category names are text links inside a labelled navigation region. Thumbnail links are decorative, hidden from assistive technology and excluded from the keyboard tab order. Effects respond to hover and keyboard focus; reduced-motion preferences disable transitions and zoom movement.
 
-1. WooCommerce thumbnail_id term metadata.
-2. category_image_id term metadata.
-3. The legacy z_taxonomy_image_{term_id} option.
-
-The selected attachment must be a valid image. Images are rendered through WordPress attachment functions to provide responsive image markup, dimensions, and applicable loading attributes.
-
-If no valid category image is available, the WooCommerce placeholder is used while thumbnails are enabled. Disabling thumbnails removes image output entirely.
-
-Category thumbnails are decorative. The category name provides the accessible text link, avoiding duplicate links for the same category.
-
-== Caching ==
-
-The plugin caches direct child terms, descendant term IDs, and deep product counts using one-hour, plugin-prefixed transients. Cache keys include the current site ID and taxonomy or product-count generation values. Request-level caches avoid repeated lookups during a render.
-
-Category changes, published-product status transitions, and category relationship changes invalidate the relevant caches. Image metadata is read separately through WordPress's metadata cache.
-
-== Accessibility ==
-
-Category names are rendered as text links inside a labelled category navigation region. Thumbnail links are excluded from the keyboard tab order and treated as decorative to avoid duplicate announcements.
-
-Thumbnail effects respond to hover and keyboard focus. Reduced-motion preferences are respected for transitions and zoom movement.
+The frontend requires no JavaScript. One-hour transients cache category terms, descendant IDs and product counts. Cache keys are site-scoped. Relevant category, product-status, deletion and relationship changes invalidate cached data.
 
 == Frequently Asked Questions ==
 
 = Where does the block display categories? =
 
-On the WooCommerce shop page it displays top-level product categories. On a product category archive it displays the direct child categories of the current category. It does not display category output on unrelated pages or queries.
+It displays top-level categories on the shop page and direct children on a product-category archive. Other query contexts return no category output.
 
 = Does the product count include nested categories? =
 
-Yes. Counts include published products assigned directly to the displayed category or to any of its descendant categories.
+Yes. Counts include published products assigned to the category or any descendant.
 
 = Can I use the shortcode in a page builder? =
 
-Yes, provided the selected page-builder element supports WordPress shortcodes. The shortcode uses the same renderer as the Gutenberg block and follows the current shop or product-category archive context.
+Yes, if the selected page-builder element supports WordPress shortcodes.
+
+= Can I choose any category by ID? =
+
+No. category_id only restricts the current product-category archive by term ID.
 
 = Does the plugin require JavaScript on the frontend? =
 
-No. The category output and responsive layout are rendered by WordPress and CSS. The block editor uses its own JavaScript bundle.
+No. Category output and responsive layout are rendered by WordPress and CSS. JavaScript is used in the block editor.
 
 == Changelog ==
 
 = 1.0.0 =
-* Dynamic block and shortcode for shop categories and category archive children, with shop-page editor previews.
-* Horizontal grid and vertical list layouts, with adjustable spacing and responsive columns.
-* Optional thumbnails with resolution, dimensions, border radius, effects, and image fallbacks.
-* Optional product counts including descendants and filtering of empty categories.
-* Accessible navigation, reduced-motion support, cached category data, and no frontend JavaScript.
+* Added a dynamic Gutenberg block and shortcode for shop categories and product-category archive children.
+* Added horizontal grid and vertical list layouts with responsive columns.
+* Added optional thumbnails, image-size and dimension controls, border radius, hover effects and image fallbacks.
+* Added optional published-product counts including descendant categories, and filtering of empty categories.
+* Added accessible navigation, reduced-motion handling, transient caching and translations.
+
+== Support ==
+
+For support and bug reports, use the GitHub issue tracker:
+https://github.com/playfulsparkle/playful-sparkle-categories-for-woocommerce/issues
+
+Source code:
+https://github.com/playfulsparkle/playful-sparkle-categories-for-woocommerce/tree/main/src
 
 == License ==
 

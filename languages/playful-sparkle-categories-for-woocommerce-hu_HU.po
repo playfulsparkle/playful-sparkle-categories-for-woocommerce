@@ -1,14 +1,12 @@
-# Copyright (C) 2026 Playful Sparkle
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Last-Translator: Playful Sparkle <hello@playfulsparkle.com>\n"
-"Language-Team: Playful Sparkle <hello@playfulsparkle.com>\n"
 "Language: hu_HU\n"
+"Language-Team: Playful Sparkle <hello@playfulsparkle.com>\n"
+"Last-Translator: Playful Sparkle <hello@playfulsparkle.com>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2027-01-02T09:23:31+00:00\n"
 "POT-Creation-Date: 2026-12-30T15:45:07+00:00\n"
 "Project-Id-Version: Playful Sparkle Product Categories for WooCommerce 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/playful-sparkle-categories-for-woocommerce\n"
@@ -45,119 +43,120 @@ msgstr "https://playfulsparkle.com/"
 msgid "Playful Sparkle Product Categories for WooCommerce requires WooCommerce to be installed and active."
 msgstr "A Playful Sparkle Product Categories for WooCommerce használatához a WooCommerce-nek telepítve és aktív állapotban kell lennie."
 
-#: src/render.php:308
-msgid "Product categories"
-msgstr "Termékkategóriák"
-
 #. translators: %d: Number of published products in the category subtree.
-#: src/render.php:331
+#: src/render.php:397
 #, php-format
 msgid "%d product"
 msgid_plural "%d products"
 msgstr[0] "%d termék"
+msgstr[1] ""
 
-#: src/edit.js:63
+#: src/render.php:464
+msgid "Product categories"
+msgstr "Termékkategóriák"
+
+#: src/edit.js:103
 msgid "Enter a whole number from 0 to 4096."
 msgstr "Adj meg egy egész számot 0 és 4096 között."
 
-#: src/edit.js:82
+#: src/edit.js:122
 msgid "Full Size"
 msgstr "Teljes méret"
 
-#: src/edit.js:93
+#: src/edit.js:133
 msgid "Product subcategory settings"
 msgstr "Termék-alkategóriák beállításai"
 
-#: src/edit.js:99
+#: src/edit.js:139
 msgid "Item layout"
 msgstr "Elemek elrendezése"
 
-#: src/edit.js:107
+#: src/edit.js:147
 msgid "Horizontal"
 msgstr "Vízszintes"
 
-#: src/edit.js:114
+#: src/edit.js:154
 msgid "Vertical"
 msgstr "Függőleges"
 
-#: src/edit.js:125
+#: src/edit.js:165
 msgid "Show product counts"
 msgstr "Termékek számának megjelenítése"
 
-#: src/edit.js:135
+#: src/edit.js:175
 msgid "Hide empty categories"
 msgstr "Üres kategóriák elrejtése"
 
-#: src/edit.js:146
+#: src/edit.js:186
 msgid "Thumbnail"
 msgstr "Bélyegkép"
 
-#: src/edit.js:152
+#: src/edit.js:192
 msgid "Show category thumbnails"
 msgstr "Kategóriaképek megjelenítése"
 
-#: src/edit.js:162
+#: src/edit.js:202
 msgid "Resolution"
 msgstr "Felbontás"
 
-#: src/edit.js:180
+#: src/edit.js:220
 msgid "Width"
 msgstr "Szélesség"
 
-#: src/edit.js:194
-#: src/edit.js:222
+#: src/edit.js:234
+#: src/edit.js:262
 msgid "Auto"
 msgstr "Automatikus"
 
-#: src/edit.js:208
+#: src/edit.js:248
 msgid "Height"
 msgstr "Magasság"
 
-#: src/edit.js:236
+#: src/edit.js:276
 msgid "Thumbnail border radius (px)"
 msgstr "Bélyegkép sarkainak lekerekítése (px)"
 
-#: src/edit.js:249
+#: src/edit.js:289
 msgid "Thumbnail animation"
 msgstr "Bélyegkép-animáció"
 
-#: src/edit.js:257
+#: src/edit.js:297
 msgid "No animation"
 msgstr "Nincs animáció"
 
-#: src/edit.js:264
+#: src/edit.js:304
 msgid "Zoom in"
 msgstr "Nagyítás"
 
-#: src/edit.js:271
+#: src/edit.js:311
 msgid "Zoom out"
 msgstr "Kicsinyítés"
 
-#: src/edit.js:278
+#: src/edit.js:318
 msgid "Grayscale to color"
 msgstr "Szürkeárnyalatosból színesbe"
 
-#: src/edit.js:292
+#: src/edit.js:332
 msgid "Responsive columns"
 msgstr "Reszponzív oszlopok"
 
-#: src/edit.js:298
+#: src/edit.js:338
 msgid "Desktop columns"
 msgstr "Asztali oszlopok"
 
-#: src/edit.js:310
+#: src/edit.js:350
 msgid "Tablet columns"
 msgstr "Táblagépes oszlopok"
 
-#: src/edit.js:322
+#: src/edit.js:362
 msgid "Mobile columns"
 msgstr "Mobil oszlopok"
 
-#: src/edit.js:347
+#: src/edit.js:387
 msgid "Product Subcategories"
 msgstr "Termék-alkategóriák"
 
-#: src/edit.js:351
+#: src/edit.js:391
 msgid "This block displays top-level categories on the WooCommerce shop page and child categories on product category archives."
 msgstr "Ez a blokk a WooCommerce áruház oldalán a legfelső szintű kategóriákat, a termékkategória-archívumokban pedig az alkategóriákat jeleníti meg."
 

@@ -1,14 +1,12 @@
-# Copyright (C) 2026 Playful Sparkle
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Last-Translator: Playful Sparkle <hello@playfulsparkle.com>\n"
-"Language-Team: Playful Sparkle <hello@playfulsparkle.com>\n"
 "Language: sk_SK\n"
+"Language-Team: Playful Sparkle <hello@playfulsparkle.com>\n"
+"Last-Translator: Playful Sparkle <hello@playfulsparkle.com>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2027-01-02T09:23:31+00:00\n"
 "POT-Creation-Date: 2026-12-30T15:45:07+00:00\n"
 "Project-Id-Version: Playful Sparkle Product Categories for WooCommerce 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/playful-sparkle-categories-for-woocommerce\n"
@@ -45,12 +43,8 @@ msgstr "https://playfulsparkle.com/"
 msgid "Playful Sparkle Product Categories for WooCommerce requires WooCommerce to be installed and active."
 msgstr "Na používanie Playful Sparkle Product Categories for WooCommerce musí byť WooCommerce nainštalovaný a aktívny."
 
-#: src/render.php:308
-msgid "Product categories"
-msgstr "Kategórie produktov"
-
 #. translators: %d: Number of published products in the category subtree.
-#: src/render.php:331
+#: src/render.php:397
 #, php-format
 msgid "%d product"
 msgid_plural "%d products"
@@ -58,108 +52,112 @@ msgstr[0] "%d produkt"
 msgstr[1] "%d produkty"
 msgstr[2] "%d produktov"
 
-#: src/edit.js:63
+#: src/render.php:464
+msgid "Product categories"
+msgstr "Kategórie produktov"
+
+#: src/edit.js:103
 msgid "Enter a whole number from 0 to 4096."
 msgstr "Zadajte celé číslo od 0 do 4096."
 
-#: src/edit.js:82
+#: src/edit.js:122
 msgid "Full Size"
 msgstr "Plná veľkosť"
 
-#: src/edit.js:93
+#: src/edit.js:133
 msgid "Product subcategory settings"
 msgstr "Nastavenia podkategórií produktov"
 
-#: src/edit.js:99
+#: src/edit.js:139
 msgid "Item layout"
 msgstr "Rozloženie položiek"
 
-#: src/edit.js:107
+#: src/edit.js:147
 msgid "Horizontal"
 msgstr "Horizontálne"
 
-#: src/edit.js:114
+#: src/edit.js:154
 msgid "Vertical"
 msgstr "Vertikálne"
 
-#: src/edit.js:125
+#: src/edit.js:165
 msgid "Show product counts"
 msgstr "Zobraziť počet produktov"
 
-#: src/edit.js:135
+#: src/edit.js:175
 msgid "Hide empty categories"
 msgstr "Skryť prázdne kategórie"
 
-#: src/edit.js:146
+#: src/edit.js:186
 msgid "Thumbnail"
 msgstr "Miniatúra"
 
-#: src/edit.js:152
+#: src/edit.js:192
 msgid "Show category thumbnails"
 msgstr "Zobraziť miniatúry kategórií"
 
-#: src/edit.js:162
+#: src/edit.js:202
 msgid "Resolution"
 msgstr "Rozlíšenie"
 
-#: src/edit.js:180
+#: src/edit.js:220
 msgid "Width"
 msgstr "Šírka"
 
-#: src/edit.js:194
-#: src/edit.js:222
+#: src/edit.js:234
+#: src/edit.js:262
 msgid "Auto"
 msgstr "Automaticky"
 
-#: src/edit.js:208
+#: src/edit.js:248
 msgid "Height"
 msgstr "Výška"
 
-#: src/edit.js:236
+#: src/edit.js:276
 msgid "Thumbnail border radius (px)"
 msgstr "Zaoblenie rohov miniatúry (px)"
 
-#: src/edit.js:249
+#: src/edit.js:289
 msgid "Thumbnail animation"
 msgstr "Animácia miniatúry"
 
-#: src/edit.js:257
+#: src/edit.js:297
 msgid "No animation"
 msgstr "Bez animácie"
 
-#: src/edit.js:264
+#: src/edit.js:304
 msgid "Zoom in"
 msgstr "Priblížiť"
 
-#: src/edit.js:271
+#: src/edit.js:311
 msgid "Zoom out"
 msgstr "Oddialiť"
 
-#: src/edit.js:278
+#: src/edit.js:318
 msgid "Grayscale to color"
 msgstr "Zo sivej na farebnú"
 
-#: src/edit.js:292
+#: src/edit.js:332
 msgid "Responsive columns"
 msgstr "Responzívne stĺpce"
 
-#: src/edit.js:298
+#: src/edit.js:338
 msgid "Desktop columns"
 msgstr "Stĺpce pre počítače"
 
-#: src/edit.js:310
+#: src/edit.js:350
 msgid "Tablet columns"
 msgstr "Stĺpce pre tablety"
 
-#: src/edit.js:322
+#: src/edit.js:362
 msgid "Mobile columns"
 msgstr "Stĺpce pre mobily"
 
-#: src/edit.js:347
+#: src/edit.js:387
 msgid "Product Subcategories"
 msgstr "Podkategórie produktov"
 
-#: src/edit.js:351
+#: src/edit.js:391
 msgid "This block displays top-level categories on the WooCommerce shop page and child categories on product category archives."
 msgstr "Tento blok zobrazuje hlavné kategórie na stránke obchodu WooCommerce a podkategórie v archívoch kategórií produktov."
 

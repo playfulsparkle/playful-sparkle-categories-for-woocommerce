@@ -278,6 +278,132 @@ function playful_sparkle_wc_categories_prime_images( $children ) {
 }
 
 /**
+ * Normalizes and validates presentation attributes for the shared renderer.
+ *
+ * @param mixed $raw_attributes Raw block or shortcode presentation attributes.
+ * @return array<string, mixed> Validated renderer attributes.
+ */
+function playful_sparkle_wc_categories_normalize_attributes( $raw_attributes ) {
+	$raw_attributes = is_array( $raw_attributes ) ? $raw_attributes : array();
+
+	return array(
+		'layout'                => playful_sparkle_wc_categories_parse_layout( $raw_attributes['layout'] ?? 'horizontal' ),
+		'showImage'             => playful_sparkle_wc_categories_parse_boolean( $raw_attributes['showImage'] ?? true, true ),
+		'thumbnailResolution'   => playful_sparkle_wc_categories_parse_image_size( $raw_attributes['thumbnailResolution'] ?? 'thumbnail' ),
+		'thumbnailWidth'        => playful_sparkle_wc_categories_parse_dimension( $raw_attributes['thumbnailWidth'] ?? 0 ),
+		'thumbnailHeight'       => playful_sparkle_wc_categories_parse_dimension( $raw_attributes['thumbnailHeight'] ?? 0 ),
+		'thumbnailBorderRadius' => playful_sparkle_wc_categories_parse_number( $raw_attributes['thumbnailBorderRadius'] ?? 6, 0, 100, 6 ),
+		'thumbnailEffect'       => playful_sparkle_wc_categories_parse_thumbnail_effect( $raw_attributes['thumbnailEffect'] ?? 'zoom-in' ),
+		'columnsDesktop'        => playful_sparkle_wc_categories_parse_number( $raw_attributes['columnsDesktop'] ?? 4, 1, 6, 4 ),
+		'columnsTablet'         => playful_sparkle_wc_categories_parse_number( $raw_attributes['columnsTablet'] ?? 2, 1, 4, 2 ),
+		'columnsMobile'         => playful_sparkle_wc_categories_parse_number( $raw_attributes['columnsMobile'] ?? 1, 1, 2, 1 ),
+		'showCount'             => playful_sparkle_wc_categories_parse_boolean( $raw_attributes['showCount'] ?? true, true ),
+		'hideEmpty'             => playful_sparkle_wc_categories_parse_boolean( $raw_attributes['hideEmpty'] ?? false, false ),
+	);
+}
+
+/**
+ * Resolves the category archive or shop page that supplies direct children.
+ *
+ * @param array $raw_attributes Raw block or shortcode attributes.
+ * @param bool  $preview_shop   Whether the WooCommerce shop is the REST preview context.
+ * @return int|false Parent term ID, or false when the current context is unsupported.
+ */
+function playful_sparkle_wc_categories_resolve_parent_id( $raw_attributes, $preview_shop ) {
+	$current_term = get_queried_object();
+	if ( $current_term instanceof WP_Term && 'product_cat' === $current_term->taxonomy ) {
+		$parent_id = (int) $current_term->term_id;
+	} elseif ( ( $preview_shop || is_shop() ) && ! is_search() ) {
+		$parent_id = 0;
+	} else {
+		return false;
+	}
+
+	if ( isset( $raw_attributes['categoryId'] ) ) {
+		$allowlist = is_array( $raw_attributes['categoryId'] ) ? $raw_attributes['categoryId'] : array();
+		if ( ! in_array( $parent_id, $allowlist, true ) ) {
+			return false;
+		}
+	}
+
+	return $parent_id;
+}
+
+/**
+ * Builds the class and style values shared by block and shortcode wrappers.
+ *
+ * @param array $attributes Validated presentation attributes.
+ * @return array{class:string, style:string} Wrapper class and style values.
+ */
+function playful_sparkle_wc_categories_get_wrapper_presentation( $attributes ) {
+	$class_names = array(
+		'ps-wc-categories',
+		'ps-wc-categories--layout-' . $attributes['layout'],
+		'ps-wc-categories--effect-' . $attributes['thumbnailEffect'],
+	);
+	if ( $attributes['thumbnailWidth'] > 0 ) {
+		$class_names[] = 'ps-wc-categories--thumbnail-width';
+	}
+	if ( $attributes['thumbnailWidth'] > 0 || $attributes['thumbnailHeight'] > 0 ) {
+		$class_names[] = 'ps-wc-categories--thumbnail-dimensions';
+	}
+
+	$style = sprintf(
+		'--ps-wc-desktop-columns:%1$d;--ps-wc-tablet-columns:%2$d;--ps-wc-mobile-columns:%3$d;--ps-wc-thumbnail-radius:%4$dpx;',
+		$attributes['columnsDesktop'],
+		$attributes['columnsTablet'],
+		$attributes['columnsMobile'],
+		$attributes['thumbnailBorderRadius']
+	);
+	if ( $attributes['thumbnailWidth'] > 0 ) {
+		$style .= sprintf( '--ps-wc-thumbnail-width:%dpx;', $attributes['thumbnailWidth'] );
+	}
+	if ( $attributes['thumbnailHeight'] > 0 ) {
+		$style .= sprintf( '--ps-wc-thumbnail-height:%dpx;', $attributes['thumbnailHeight'] );
+	}
+
+	return array(
+		'class' => implode( ' ', $class_names ),
+		'style' => $style,
+	);
+}
+
+/**
+ * Builds a single escaped category-list item.
+ *
+ * @param WP_Term $child      Product-category term.
+ * @param array   $attributes Validated presentation attributes.
+ * @return string Escaped category item markup.
+ */
+function playful_sparkle_wc_categories_render_category_item( $child, $attributes ) {
+	$term_link = get_term_link( $child, 'product_cat' );
+	if ( is_wp_error( $term_link ) || ! is_string( $term_link ) || '' === $term_link ) {
+		return '';
+	}
+
+	$url = esc_url( $term_link );
+	$name = esc_html( $child->name );
+	$markup = '<li class="ps-wc-categories__item">';
+	if ( $attributes['showImage'] ) {
+		$image = playful_sparkle_wc_categories_render_image( $child, $attributes['thumbnailResolution'] );
+		$markup .= '<a class="ps-wc-categories__thumbnail" href="' . $url . '" aria-hidden="true" tabindex="-1">' . $image . '</a>';
+	}
+	$markup .= '<div class="ps-wc-categories__content">';
+	$markup .= '<a class="ps-wc-categories__name" href="' . $url . '">' . $name . '</a>';
+	if ( $attributes['showCount'] ) {
+		$count = playful_sparkle_wc_categories_get_deep_count( $child->term_id );
+		$count_label = sprintf(
+			/* translators: %d: Number of published products in the category subtree. */
+			_n( '%d product', '%d products', $count, 'playful-sparkle-categories-for-woocommerce' ),
+			$count
+		);
+		$markup .= '<span class="ps-wc-categories__count">' . esc_html( $count_label ) . '</span>';
+	}
+
+	return $markup . '</div></li>';
+}
+
+/**
  * Shared block and shortcode renderer.
  *
  * Validates presentation attributes, determines the current category or shop context,
@@ -308,36 +434,10 @@ function playful_sparkle_wc_categories_render( $raw_attributes, $shortcode = fal
 		return '';
 	}
 	$raw_attributes = is_array( $raw_attributes ) ? $raw_attributes : array();
-
-	$attributes = array(
-		'layout'                => playful_sparkle_wc_categories_parse_layout( $raw_attributes['layout'] ?? 'horizontal' ),
-		'showImage'             => playful_sparkle_wc_categories_parse_boolean( $raw_attributes['showImage'] ?? true, true ),
-		'thumbnailResolution'   => playful_sparkle_wc_categories_parse_image_size( $raw_attributes['thumbnailResolution'] ?? 'thumbnail' ),
-		'thumbnailWidth'        => playful_sparkle_wc_categories_parse_dimension( $raw_attributes['thumbnailWidth'] ?? 0 ),
-		'thumbnailHeight'       => playful_sparkle_wc_categories_parse_dimension( $raw_attributes['thumbnailHeight'] ?? 0 ),
-		'thumbnailBorderRadius' => playful_sparkle_wc_categories_parse_number( $raw_attributes['thumbnailBorderRadius'] ?? 6, 0, 100, 6 ),
-		'thumbnailEffect'       => playful_sparkle_wc_categories_parse_thumbnail_effect( $raw_attributes['thumbnailEffect'] ?? 'zoom-in' ),
-		'columnsDesktop'        => playful_sparkle_wc_categories_parse_number( $raw_attributes['columnsDesktop'] ?? 4, 1, 6, 4 ),
-		'columnsTablet'         => playful_sparkle_wc_categories_parse_number( $raw_attributes['columnsTablet'] ?? 2, 1, 4, 2 ),
-		'columnsMobile'         => playful_sparkle_wc_categories_parse_number( $raw_attributes['columnsMobile'] ?? 1, 1, 2, 1 ),
-		'showCount'             => playful_sparkle_wc_categories_parse_boolean( $raw_attributes['showCount'] ?? true, true ),
-		'hideEmpty'             => playful_sparkle_wc_categories_parse_boolean( $raw_attributes['hideEmpty'] ?? false, false ),
-	);
-
-	$current_term = get_queried_object();
-	if ( $current_term instanceof WP_Term && 'product_cat' === $current_term->taxonomy ) {
-		$parent_id = (int) $current_term->term_id;
-	} elseif ( ( $preview_shop || is_shop() ) && ! is_search() ) {
-		$parent_id = 0;
-	} else {
+	$attributes = playful_sparkle_wc_categories_normalize_attributes( $raw_attributes );
+	$parent_id = playful_sparkle_wc_categories_resolve_parent_id( $raw_attributes, $preview_shop );
+	if ( false === $parent_id ) {
 		return '';
-	}
-
-	if ( isset( $raw_attributes['categoryId'] ) ) {
-		$allowlist = is_array( $raw_attributes['categoryId'] ) ? $raw_attributes['categoryId'] : array();
-		if ( ! in_array( $parent_id, $allowlist, true ) ) {
-			return '';
-		}
 	}
 
 	$children = playful_sparkle_wc_categories_get_children( $parent_id, $attributes['hideEmpty'] );
@@ -348,38 +448,15 @@ function playful_sparkle_wc_categories_render( $raw_attributes, $shortcode = fal
 		playful_sparkle_wc_categories_prime_images( $children );
 	}
 
-	$class_names = array(
-		'ps-wc-categories',
-		'ps-wc-categories--layout-' . $attributes['layout'],
-		'ps-wc-categories--effect-' . $attributes['thumbnailEffect'],
-	);
-	if ( $attributes['thumbnailWidth'] > 0 ) {
-		$class_names[] = 'ps-wc-categories--thumbnail-width';
-	}
-	if ( $attributes['thumbnailWidth'] > 0 || $attributes['thumbnailHeight'] > 0 ) {
-		$class_names[] = 'ps-wc-categories--thumbnail-dimensions';
-	}
-	$style = sprintf(
-		'--ps-wc-desktop-columns:%1$d;--ps-wc-tablet-columns:%2$d;--ps-wc-mobile-columns:%3$d;--ps-wc-thumbnail-radius:%4$dpx;',
-		$attributes['columnsDesktop'],
-		$attributes['columnsTablet'],
-		$attributes['columnsMobile'],
-		$attributes['thumbnailBorderRadius']
-	);
-	if ( $attributes['thumbnailWidth'] > 0 ) {
-		$style .= sprintf( '--ps-wc-thumbnail-width:%dpx;', $attributes['thumbnailWidth'] );
-	}
-	if ( $attributes['thumbnailHeight'] > 0 ) {
-		$style .= sprintf( '--ps-wc-thumbnail-height:%dpx;', $attributes['thumbnailHeight'] );
-	}
+	$presentation = playful_sparkle_wc_categories_get_wrapper_presentation( $attributes );
 
 	if ( $shortcode ) {
-		$wrapper_attributes = 'class="' . esc_attr( implode( ' ', $class_names ) ) . '" style="' . esc_attr( $style ) . '"';
+		$wrapper_attributes = 'class="' . esc_attr( $presentation['class'] ) . '" style="' . esc_attr( $presentation['style'] ) . '"';
 	} else {
 		$wrapper_attributes = get_block_wrapper_attributes(
 			array(
-				'class' => implode( ' ', $class_names ),
-				'style' => $style,
+				'class' => $presentation['class'],
+				'style' => $presentation['style'],
 			)
 		);
 	}
@@ -389,30 +466,7 @@ function playful_sparkle_wc_categories_render( $raw_attributes, $shortcode = fal
 		if ( ! ( $child instanceof WP_Term ) ) {
 			continue;
 		}
-		$term_link = get_term_link( $child, 'product_cat' );
-		if ( is_wp_error( $term_link ) || ! is_string( $term_link ) || '' === $term_link ) {
-			continue;
-		}
-		$url = esc_url( $term_link );
-		$name = esc_html( $child->name );
-
-		$markup .= '<li class="ps-wc-categories__item">';
-		if ( $attributes['showImage'] ) {
-			$image = playful_sparkle_wc_categories_render_image( $child, $attributes['thumbnailResolution'] );
-			$markup .= '<a class="ps-wc-categories__thumbnail" href="' . $url . '" aria-hidden="true" tabindex="-1">' . $image . '</a>';
-		}
-		$markup .= '<div class="ps-wc-categories__content">';
-		$markup .= '<a class="ps-wc-categories__name" href="' . $url . '">' . $name . '</a>';
-		if ( $attributes['showCount'] ) {
-			$count = playful_sparkle_wc_categories_get_deep_count( $child->term_id );
-			$count_label = sprintf(
-				/* translators: %d: Number of published products in the category subtree. */
-				_n( '%d product', '%d products', $count, 'playful-sparkle-categories-for-woocommerce' ),
-				$count
-			);
-			$markup .= '<span class="ps-wc-categories__count">' . esc_html( $count_label ) . '</span>';
-		}
-		$markup .= '</div></li>';
+		$markup .= playful_sparkle_wc_categories_render_category_item( $child, $attributes );
 	}
 	$markup .= '</ul></nav></div>';
 

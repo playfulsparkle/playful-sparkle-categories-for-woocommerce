@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Playful Sparkle
+# Copyright (C) 2027 Playful Sparkle
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
@@ -9,7 +9,7 @@ msgstr ""
 "Language: en_GB\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T15:45:07+00:00\n"
+"POT-Creation-Date: 2027-01-02T09:20:30+00:00\n"
 "Project-Id-Version: Playful Sparkle Product Categories for WooCommerce 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/playful-sparkle-categories-for-woocommerce\n"
 "X-Domain: playful-sparkle-categories-for-woocommerce\n"
@@ -45,120 +45,120 @@ msgstr ""
 msgid "Playful Sparkle Product Categories for WooCommerce requires WooCommerce to be installed and active."
 msgstr ""
 
-#: src/render.php:308
-msgid "Product categories"
-msgstr ""
-
 #. translators: %d: Number of published products in the category subtree.
-#: src/render.php:331
+#: src/render.php:397
 #, php-format
 msgid "%d product"
 msgid_plural "%d products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/edit.js:63
+#: src/render.php:464
+msgid "Product categories"
+msgstr ""
+
+#: src/edit.js:103
 msgid "Enter a whole number from 0 to 4096."
 msgstr ""
 
-#: src/edit.js:82
+#: src/edit.js:122
 msgid "Full Size"
 msgstr ""
 
-#: src/edit.js:93
+#: src/edit.js:133
 msgid "Product subcategory settings"
 msgstr ""
 
-#: src/edit.js:99
+#: src/edit.js:139
 msgid "Item layout"
 msgstr ""
 
-#: src/edit.js:107
+#: src/edit.js:147
 msgid "Horizontal"
 msgstr ""
 
-#: src/edit.js:114
+#: src/edit.js:154
 msgid "Vertical"
 msgstr ""
 
-#: src/edit.js:125
+#: src/edit.js:165
 msgid "Show product counts"
 msgstr ""
 
-#: src/edit.js:135
+#: src/edit.js:175
 msgid "Hide empty categories"
 msgstr ""
 
-#: src/edit.js:146
+#: src/edit.js:186
 msgid "Thumbnail"
 msgstr ""
 
-#: src/edit.js:152
+#: src/edit.js:192
 msgid "Show category thumbnails"
 msgstr ""
 
-#: src/edit.js:162
+#: src/edit.js:202
 msgid "Resolution"
 msgstr ""
 
-#: src/edit.js:180
+#: src/edit.js:220
 msgid "Width"
 msgstr ""
 
-#: src/edit.js:194
-#: src/edit.js:222
+#: src/edit.js:234
+#: src/edit.js:262
 msgid "Auto"
 msgstr ""
 
-#: src/edit.js:208
+#: src/edit.js:248
 msgid "Height"
 msgstr ""
 
-#: src/edit.js:236
+#: src/edit.js:276
 msgid "Thumbnail border radius (px)"
 msgstr ""
 
-#: src/edit.js:249
+#: src/edit.js:289
 msgid "Thumbnail animation"
 msgstr ""
 
-#: src/edit.js:257
+#: src/edit.js:297
 msgid "No animation"
 msgstr ""
 
-#: src/edit.js:264
+#: src/edit.js:304
 msgid "Zoom in"
 msgstr ""
 
-#: src/edit.js:271
+#: src/edit.js:311
 msgid "Zoom out"
 msgstr ""
 
-#: src/edit.js:278
+#: src/edit.js:318
 msgid "Grayscale to color"
 msgstr ""
 
-#: src/edit.js:292
+#: src/edit.js:332
 msgid "Responsive columns"
 msgstr ""
 
-#: src/edit.js:298
+#: src/edit.js:338
 msgid "Desktop columns"
 msgstr ""
 
-#: src/edit.js:310
+#: src/edit.js:350
 msgid "Tablet columns"
 msgstr ""
 
-#: src/edit.js:322
+#: src/edit.js:362
 msgid "Mobile columns"
 msgstr ""
 
-#: src/edit.js:347
+#: src/edit.js:387
 msgid "Product Subcategories"
 msgstr ""
 
-#: src/edit.js:351
+#: src/edit.js:391
 msgid "This block displays top-level categories on the WooCommerce shop page and child categories on product category archives."
 msgstr ""
 
